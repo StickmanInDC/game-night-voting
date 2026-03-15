@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Night Poll Creator</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Game Night Poll Creator</h1>
+            <p>Select which days of the month to include in your poll</p>
+        </header>
+
+        <div class="card">
+            <h2>Add Days to the Poll</h2>
+            <div class="inline-fields" style="margin-top: 12px;">
+                <div class="form-group">
+                    <label for="ordinal-select">Occurrence</label>
+                    <select id="ordinal-select">
+                        <option value="">Select...</option>
+                        <option value="1st">1st</option>
+                        <option value="2nd">2nd</option>
+                        <option value="3rd">3rd</option>
+                        <option value="4th">4th</option>
+                        <option value="5th">5th</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="day-select">Day of Week</label>
+                    <select id="day-select">
+                        <option value="">Select...</option>
+                        <option value="Sunday">Sunday</option>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                        <option value="Saturday">Saturday</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button id="add-day-btn" class="btn btn-primary">Add Day</button>
+                </div>
+            </div>
+            <p id="add-day-error" class="error-text" style="display: none;"></p>
+
+            <ul id="day-list" class="day-list">
+                <!-- Day items will be added here dynamically -->
+            </ul>
+
+            <p id="day-count" style="color: var(--text-light); font-size: 0.85rem; margin-top: 8px;">
+                No days added yet. Add at least 2 days.
+            </p>
+        </div>
+
+        <div class="card preview-section" id="preview-section" style="display: none;">
+            <h3>Preview: Dates for This Month</h3>
+            <div id="date-preview" class="date-preview-list"></div>
+            <p id="preview-note" style="color: var(--text-light); font-size: 0.82rem; margin-top: 8px;"></p>
+        </div>
+
+        <div class="card generated-link-area" id="link-section" style="display: none;">
+            <h2>Share This Link With Your Players</h2>
+            <p style="color: var(--text-light); font-size: 0.9rem; margin-bottom: 8px;">
+                Players will use this link to vote on their preferred dates.
+            </p>
+            <div class="link-display">
+                <input type="text" id="generated-link" readonly>
+                <button id="copy-link-btn" class="btn btn-accent">Copy</button>
+            </div>
+            <p id="copy-feedback" class="copy-feedback">Link copied to clipboard!</p>
+        </div>
+    </div>
+
+    <script src="js/validation.js"></script>
+    <script src="js/creator.js"></script>
+</body>
+</html>

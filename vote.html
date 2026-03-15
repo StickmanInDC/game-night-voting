@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Night - Vote on Dates</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Game Night Date Vote</h1>
+            <p>Drag each day tile onto the field to show your availability and preference</p>
+        </header>
+
+        <!-- Error state if no poll config -->
+        <div id="error-state" class="card" style="display: none;">
+            <div class="status-message error" style="display: block;">
+                <strong>Invalid or missing poll link.</strong><br>
+                Please use the link provided by your game night organizer.
+            </div>
+        </div>
+
+        <!-- Main voting UI -->
+        <div id="voting-ui" style="display: none;">
+
+            <div class="card voter-info">
+                <h2>Your Info</h2>
+                <div class="inline-fields" style="margin-top: 12px;">
+                    <div class="form-group">
+                        <label for="voter-name">Name <span style="color: var(--error);">*</span></label>
+                        <input type="text" id="voter-name" placeholder="Your name" maxlength="100" autocomplete="name">
+                        <p class="error-text" id="name-error"></p>
+                    </div>
+                    <div class="form-group">
+                        <label for="voter-email">Email (optional)</label>
+                        <input type="email" id="voter-email" placeholder="your@email.com" maxlength="254" autocomplete="email">
+                        <p class="error-text" id="email-error"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3>How to Vote</h3>
+                <ol>
+                    <li>Drag each day tile from the staging area onto the field below.</li>
+                    <li>Position tiles left-to-right based on how much you <strong>prefer</strong> that day (right = most preferred).</li>
+                    <li>Position tiles top-to-bottom based on how often you <strong>can attend</strong> (top = always, bottom = never).</li>
+                    <li>Once all tiles are placed, click Submit.</li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <div class="staging-area">
+                    <h3>Day Tiles (drag these onto the field)</h3>
+                    <div id="staging-tiles" class="staging-tiles">
+                        <!-- Day tiles will be generated here -->
+                    </div>
+                </div>
+
+                <div class="voting-field-wrapper">
+                    <div class="voting-field-container">
+                        <!-- Y-axis labels -->
+                        <div class="y-axis-labels">
+                            <span>Always</span>
+                            <span>Usually</span>
+                            <span>Sometimes</span>
+                            <span>Rarely</span>
+                            <span>Never</span>
+                        </div>
+
+                        <!-- The voting field -->
+                        <div id="voting-field" class="voting-field">
+                            <!-- Grid lines will be added by JS -->
+                        </div>
+
+                        <!-- X-axis labels -->
+                        <div class="x-axis-labels">
+                            <span>Least Preferred</span>
+                            <span></span>
+                            <span>Neutral</span>
+                            <span></span>
+                            <span>Most Preferred</span>
+                        </div>
+                    </div>
+
+                    <!-- Axis titles -->
+                    <div style="text-align: center; margin-top: 28px; font-size: 0.85rem; font-weight: 600; color: var(--text-light); text-transform: uppercase; letter-spacing: 1px;">
+                        Preference &rarr;
+                    </div>
+                </div>
+
+                <p id="placement-status" style="text-align: center; color: var(--text-light); font-size: 0.85rem; margin-top: 8px;"></p>
+            </div>
+
+            <div class="submit-area">
+                <button id="submit-btn" class="btn btn-primary" disabled>Submit Vote</button>
+                <div id="submit-status" class="status-message"></div>
+            </div>
+        </div>
+
+        <!-- Success state -->
+        <div id="success-state" class="card" style="display: none;">
+            <div class="status-message success" style="display: block; text-align: center;">
+                <strong>Thank you for voting!</strong><br>
+                Your availability and preferences have been recorded.
+            </div>
+        </div>
+    </div>
+
+    <script src="js/validation.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/voter.js"></script>
+</body>
+</html>

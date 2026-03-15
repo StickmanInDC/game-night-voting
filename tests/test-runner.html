@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendar Voting App - Test Suite</title>
+    <!-- Prevent caching of this page and all sub-resources -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; padding: 20px; background: #f5f7fa; }
+        h1 { color: #2c3e50; margin-bottom: 20px; }
+        h2 { color: #4a6fa5; margin: 20px 0 10px; font-size: 1.1rem; }
+        .summary { padding: 16px; border-radius: 8px; margin-bottom: 20px; font-size: 1.1rem; font-weight: 600; }
+        .summary.pass { background: #e8f5e9; color: #2e7d32; border: 1px solid #a5d6a7; }
+        .summary.fail { background: #ffebee; color: #c62828; border: 1px solid #ef9a9a; }
+        .summary.running { background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; }
+        .test-result { padding: 8px 12px; margin: 4px 0; border-radius: 4px; font-size: 0.9rem; font-family: monospace; }
+        .test-result.pass { background: #f1f8e9; color: #33691e; }
+        .test-result.fail { background: #fce4ec; color: #b71c1c; }
+        .test-result .error-detail { margin-top: 4px; font-size: 0.82rem; color: #b71c1c; white-space: pre-wrap; }
+        .section { background: white; border-radius: 8px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Calendar Voting App - Test Suite</h1>
+    <div id="summary" class="summary running">Running tests...</div>
+    <div id="results"></div>
+
+    <script>
+    // ==========================================
+    // Test Framework
+    // ==========================================
+    const TestRunner = (() => {
+        let totalTests = 0;
+        let passedTests = 0;
+        let failedTests = 0;
+        const sections = [];
+        let currentSection = null;
+
+        function describe(name, fn) {
+            currentSection = { name, results: [] };
+            sections.push(currentSection);
+            fn();
+            currentSection = null;
+        }
+
+        function it(name, fn) {
+            totalTests++;
+            try {
+                fn();
+                passedTests++;
+                if (currentSection) {
+                    currentSection.results.push({ name, passed: true });
+                }
+            } catch (err) {
+                failedTests++;
+                if (currentSection) {
+                    currentSection.results.push({ name, passed: false, error: err.message });
+                }
+                console.error('FAIL: ' + name, err);
+            }
+        }
+
+        function assertEqual(actual, expected, msg) {
+            if (actual !== expected) {
+                throw new Error((msg || 'Assertion failed') + ': expected ' + JSON.stringify(expected) + ', got ' + JSON.stringify(actual));
+            }
+        }
+
+        function assertTrue(value, msg) {
+            if (!value) throw new Error(msg || 'Expected true but got false');
+        }
+
+        function assertFalse(value, msg) {
+            if (value) throw new Error(msg || 'Expected false but got true');
+        }
+
+        function assertThrows(fn, msg) {
+            try { fn(); throw new Error(msg || 'Expected function to throw'); }
+            catch (e) { if (e.message === (msg || 'Expected function to throw')) throw e; }
+        }
+
+        function assertDeepEqual(actual, expected, msg) {
+            if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+                throw new Error((msg || 'Deep equality failed') + ': expected ' + JSON.stringify(expected) + ', got ' + JSON.stringify(actual));
+            }
+        }
+
+        function render() {
+            const resultsDiv = document.getElementById('results');
+            const summaryDiv = document.getElementById('summary');
+            summaryDiv.textContent = passedTests + ' passed, ' + failedTests + ' failed, ' + totalTests + ' total';
+            summaryDiv.className = 'summary ' + (failedTests > 0 ? 'fail' : 'pass');
+            resultsDiv.innerHTML = '';
+            for (const section of sections) {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'section';
+                sectionDiv.innerHTML = '<h2>' + section.name + '</h2>';
+                for (const result of section.results) {
+                    const div = document.createElement('div');
+                    div.className = 'test-result ' + (result.passed ? 'pass' : 'fail');
+                    div.textContent = (result.passed ? 'PASS' : 'FAIL') + ' ' + result.name;
+                    if (!result.passed && result.error) {
+                        const detail = document.createElement('div');
+                        detail.className = 'error-detail';
+                        detail.textContent = result.error;
+                        div.appendChild(detail);
+                    }
+                    sectionDiv.appendChild(div);
+                }
+                resultsDiv.appendChild(sectionDiv);
+            }
+        }
+
+        return { describe, it, assertEqual, assertTrue, assertFalse, assertThrows, assertDeepEqual, render };
+    })();
+
+    // Make test helpers global
+    const describe = TestRunner.describe;
+    const it = TestRunner.it;
+    const assertEqual = TestRunner.assertEqual;
+    const assertTrue = TestRunner.assertTrue;
+    const assertFalse = TestRunner.assertFalse;
+    const assertThrows = TestRunner.assertThrows;
+    const assertDeepEqual = TestRunner.assertDeepEqual;
+
+    // ==========================================
+    // Dynamic Script Loader (cache-busted, sequential)
+    // ==========================================
+    function loadScript(src) {
+        return new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = src + '?_=' + Date.now() + Math.random();
+            script.onload = resolve;
+            script.onerror = () => reject(new Error('Failed to load: ' + src));
+            document.head.appendChild(script);
+        });
+    }
+
+    async function runAllTests() {
+        try {
+            // Load app modules first, then test files, in order
+            await loadScript('../js/validation.js');
+            await loadScript('../js/api.js');
+            await loadScript('validation.test.js');
+            await loadScript('creator.test.js');
+            await loadScript('voter.test.js');
+            await loadScript('integration.test.js');
+
+            // Run tests
+            if (typeof ValidationTests !== 'undefined') ValidationTests();
+            if (typeof CreatorTests !== 'undefined') CreatorTests();
+            if (typeof VoterTests !== 'undefined') VoterTests();
+            if (typeof IntegrationTests !== 'undefined') IntegrationTests();
+        } catch (err) {
+            console.error('Test suite error:', err);
+        }
+
+        TestRunner.render();
+    }
+
+    runAllTests();
+    </script>
+</body>
+</html>

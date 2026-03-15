@@ -1,0 +1,646 @@
+/* ========================================
+   Calendar Voting App - Styles
+   ======================================== */
+
+:root {
+    --primary: #4a6fa5;
+    --primary-dark: #3a5a8a;
+    --primary-light: #6b8fc5;
+    --accent: #e8a838;
+    --accent-dark: #d4922a;
+    --success: #4caf50;
+    --error: #e53935;
+    --error-light: #ffebee;
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --text: #2c3e50;
+    --text-light: #7f8c8d;
+    --border: #dce1e8;
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.15);
+    --radius: 8px;
+    --radius-sm: 4px;
+    --transition: 0.2s ease;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ========================================
+   Layout
+   ======================================== */
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 30px 0 10px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--primary);
+    margin-bottom: 4px;
+}
+
+header p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+/* ========================================
+   Forms
+   ======================================== */
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.15);
+}
+
+.form-group .error-text {
+    color: var(--error);
+    font-size: 0.82rem;
+    margin-top: 4px;
+    display: none;
+}
+
+.form-group.has-error input,
+.form-group.has-error select {
+    border-color: var(--error);
+}
+
+.form-group.has-error .error-text {
+    display: block;
+}
+
+.inline-fields {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.inline-fields .form-group {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--transition), transform var(--transition);
+    text-decoration: none;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.btn-primary:disabled {
+    background: var(--primary-light);
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-accent {
+    background: var(--accent);
+    color: white;
+}
+
+.btn-accent:hover {
+    background: var(--accent-dark);
+}
+
+.btn-danger {
+    background: var(--error);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: #c62828;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* ========================================
+   Creator Page - Day Selection
+   ======================================== */
+
+.day-list {
+    list-style: none;
+    margin: 16px 0;
+}
+
+.day-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.day-list-item .day-label {
+    font-weight: 500;
+}
+
+.day-list-item .remove-btn {
+    background: none;
+    border: none;
+    color: var(--error);
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    transition: background var(--transition);
+}
+
+.day-list-item .remove-btn:hover {
+    background: var(--error-light);
+}
+
+.generated-link-area {
+    margin-top: 20px;
+}
+
+.link-display {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.link-display input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.copy-feedback {
+    color: var(--success);
+    font-size: 0.85rem;
+    margin-top: 6px;
+    display: none;
+}
+
+.preview-section {
+    margin-top: 20px;
+}
+
+.preview-section h3 {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.date-preview-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.date-preview-chip {
+    background: var(--primary);
+    color: white;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ========================================
+   Voter Page - 2D Voting Field
+   ======================================== */
+
+.voter-info {
+    margin-bottom: 20px;
+}
+
+.staging-area {
+    margin-bottom: 20px;
+}
+
+.staging-area h3 {
+    font-size: 0.95rem;
+    color: var(--text-light);
+    margin-bottom: 10px;
+}
+
+.staging-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-height: 50px;
+    padding: 12px;
+    background: var(--bg);
+    border: 2px dashed var(--border);
+    border-radius: var(--radius);
+}
+
+.voting-field-container {
+    position: relative;
+    margin: 20px 0;
+}
+
+.axis-label {
+    position: absolute;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.axis-label-top {
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.axis-label-bottom {
+    bottom: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.axis-label-left {
+    left: -24px;
+    top: 50%;
+    transform: translateY(-50%) rotate(-90deg);
+    white-space: nowrap;
+}
+
+.axis-label-right {
+    right: -24px;
+    top: 50%;
+    transform: translateY(-50%) rotate(90deg);
+    white-space: nowrap;
+}
+
+.x-axis-labels,
+.y-axis-labels {
+    position: absolute;
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+.x-axis-labels {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    bottom: -18px;
+    left: 0;
+}
+
+.y-axis-labels {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    left: -65px;
+    top: 0;
+    text-align: right;
+}
+
+.voting-field-wrapper {
+    position: relative;
+    padding: 30px 30px 30px 75px;
+}
+
+.voting-field {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    touch-action: none;
+}
+
+.voting-field.drag-over {
+    border-color: var(--primary);
+    background: rgba(74, 111, 165, 0.03);
+}
+
+/* Grid lines */
+.voting-field::before,
+.voting-field::after {
+    content: '';
+    position: absolute;
+    background: var(--border);
+    opacity: 0.5;
+}
+
+.grid-line {
+    position: absolute;
+    background: var(--border);
+    opacity: 0.4;
+}
+
+.grid-line-h {
+    width: 100%;
+    height: 1px;
+}
+
+.grid-line-v {
+    width: 1px;
+    height: 100%;
+}
+
+.grid-line-50 {
+    opacity: 0.7;
+    background: var(--text-light);
+}
+
+.grid-label {
+    position: absolute;
+    font-size: 0.65rem;
+    color: var(--text-light);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* ========================================
+   Day Tiles (draggable)
+   ======================================== */
+
+.day-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;
+    background: var(--primary);
+    color: white;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: grab;
+    user-select: none;
+    white-space: nowrap;
+    box-shadow: var(--shadow);
+    transition: box-shadow var(--transition), transform var(--transition);
+    z-index: 10;
+    touch-action: none;
+}
+
+.day-tile:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-1px);
+}
+
+.day-tile.dragging {
+    opacity: 0.8;
+    cursor: grabbing;
+    box-shadow: var(--shadow-lg);
+    z-index: 100;
+}
+
+.day-tile.placed {
+    position: absolute;
+    transform: translate(-50%, -50%);
+}
+
+.day-tile.placed:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* Color variation for tiles */
+.day-tile[data-index="0"] { background: #4a6fa5; }
+.day-tile[data-index="1"] { background: #e8a838; }
+.day-tile[data-index="2"] { background: #4caf50; }
+.day-tile[data-index="3"] { background: #e53935; }
+.day-tile[data-index="4"] { background: #9c27b0; }
+.day-tile[data-index="5"] { background: #00acc1; }
+.day-tile[data-index="6"] { background: #ff7043; }
+.day-tile[data-index="7"] { background: #5c6bc0; }
+.day-tile[data-index="8"] { background: #26a69a; }
+.day-tile[data-index="9"] { background: #8d6e63; }
+
+/* ========================================
+   Submit Area
+   ======================================== */
+
+.submit-area {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.submit-area .btn {
+    min-width: 200px;
+    padding: 14px 30px;
+    font-size: 1.05rem;
+}
+
+.status-message {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    display: none;
+}
+
+.status-message.success {
+    display: block;
+    background: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #a5d6a7;
+}
+
+.status-message.error {
+    display: block;
+    background: var(--error-light);
+    color: var(--error);
+    border: 1px solid #ef9a9a;
+}
+
+.status-message.info {
+    display: block;
+    background: #e3f2fd;
+    color: #1565c0;
+    border: 1px solid #90caf9;
+}
+
+/* ========================================
+   Config Panel (on voter page)
+   ======================================== */
+
+.config-panel {
+    background: #fff3e0;
+    border: 1px solid #ffcc80;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.config-panel h3 {
+    font-size: 0.9rem;
+    color: #e65100;
+    margin-bottom: 8px;
+}
+
+.config-panel p {
+    font-size: 0.85rem;
+    color: #bf360c;
+}
+
+/* ========================================
+   Instructions
+   ======================================== */
+
+.instructions {
+    background: #e3f2fd;
+    border: 1px solid #90caf9;
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: #1565c0;
+}
+
+.instructions h3 {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.instructions ol {
+    padding-left: 20px;
+}
+
+.instructions li {
+    margin-bottom: 4px;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media (max-width: 768px) {
+    .container {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 1.4rem;
+    }
+
+    .inline-fields {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .voting-field {
+        height: 350px;
+    }
+
+    .voting-field-wrapper {
+        padding: 30px 15px 30px 60px;
+    }
+
+    .y-axis-labels {
+        left: -55px;
+        font-size: 0.7rem;
+    }
+
+    .day-tile {
+        padding: 6px 10px;
+        font-size: 0.78rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .voting-field {
+        height: 300px;
+    }
+
+    .link-display {
+        flex-direction: column;
+    }
+}
